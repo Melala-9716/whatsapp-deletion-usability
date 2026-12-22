@@ -76,3 +76,11 @@ function menu(i,tried){
     box.querySelector('.overlay').classList.add('confirm');
     on('no',cancel);on('yes',()=>done('all'))});
 }
+const rows=all=>[['Response','Submitted (UTC)','Easiest to understand','Best prevents accidental deletion','Preferred design (vote)','Why'],
+  ...all.map((r,n)=>[n+1,r.created_at,r.easiest,r.prevents,r.vote,r.why])];
+const toCsv=t=>'\ufeff'+t.map(r=>r.map(c=>{let s=String(c);if(/^[=+\-@]/.test(s))s="'"+s;return `"${s.replace(/"/g,'""')}"`}).join(',')).join('\r\n');
+
+function poll(c){
+  const sum=NAMES.reduce((a,n)=>a+(c[n]||0),0);
+  return `<h2>Voting results (people who voted: ${sum})</h2>`+NAMES.map(n=>{const v=c[n]||0,p=sum?Math.round(100*v/sum):0;return `<div>${n}: ${v} vote${v===1?'':'s'} (${p}%)</div><div class="bar"><div style="width:${p}%"></div></div>`}).join('');
+}
