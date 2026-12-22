@@ -7,3 +7,9 @@ main{max-width:1050px;margin:auto;padding:16px}
 .card{background:#fff;border-radius:12px;padding:16px;margin-bottom:16px}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px;margin-bottom:16px}
 a{color:#00664f}
+.phone{background:#efe7de;border-radius:14px;overflow:hidden;position:relative;height:500px;display:flex;flex-direction:column}
+.head{background:#008069;color:#fff;padding:10px 14px;font-weight:600}
+.chat{flex:1;padding:12px;display:flex;flex-direction:column;gap:8px}
+.msg{align-self:flex-start;max-width:85%;background:#fff;border-radius:8px;padding:8px 10px;margin:0;border:0;text-align:left}
+.msg.me{align-self:flex-end;background:#d9fdd3}
+.gone{font-style:italic;color:#667781}
