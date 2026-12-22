@@ -13,3 +13,16 @@ a{color:#00664f}
 .msg{align-self:flex-start;max-width:85%;background:#fff;border-radius:8px;padding:8px 10px;margin:0;border:0;text-align:left}
 .msg.me{align-self:flex-end;background:#d9fdd3}
 .gone{font-style:italic;color:#667781}
+button,input,select,textarea{font:inherit;color:inherit;padding:9px 12px;border-radius:8px;border:1px solid #b8c9c3;background:#fff}
+button{cursor:pointer}
+.main{background:#008069;border-color:#008069;color:#fff}
+.danger{color:#b3261e}
+:focus-visible{outline:3px solid #1d6fd8}
+.restart{margin:8px}
+label{display:block;margin-bottom:12px}
+label select,label textarea{display:block;width:100%}
+.scroll{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:14px}
+td,th{border:1px solid #d5dedb;padding:6px;text-align:left;vertical-align:top}
+.bar{background:#e3ebe8;border-radius:6px;margin-bottom:10px}
+.bar div{background:#25a36f;height:18px;border-radius:6px}
