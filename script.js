@@ -84,3 +84,19 @@ function poll(c){
   const sum=NAMES.reduce((a,n)=>a+(c[n]||0),0);
   return `<h2>Voting results (people who voted: ${sum})</h2>`+NAMES.map(n=>{const v=c[n]||0,p=sum?Math.round(100*v/sum):0;return `<div>${n}: ${v} vote${v===1?'':'s'} (${p}%)</div><div class="bar"><div style="width:${p}%"></div></div>`}).join('');
 }
+async function researcher(){
+  const pass=prompt('Researcher passcode');
+  let all;
+  try{if(!pass)throw 0;all=await db('rpc/get_responses',{pass})}catch(e){if(pass)alert('Could not open results. Check the passcode, your internet and the Supabase setup.');location.hash='';return}
+  const t=rows(all), count={};
+  all.forEach(r=>count[r.vote]=(count[r.vote]||0)+1);
+  app(`<section class="card">${poll(count)}</section>
+  <section class="card"><h2>Responses</h2><div class="scroll"><table>${t.map((r,i)=>`<tr>${r.map(c=>i?`<td>${esc(c)}</td>`:`<th>${c}</th>`).join('')}</tr>`).join('')}</table></div></section>
+  <button class="main" id="csv">Export CSV</button> <button class="danger" id="wipe">Reset all data</button> <button id="back">Back to voting page</button>`);
+  $('#csv').onclick=()=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([toCsv(t)],{type:'text/csv'}));a.download='responses.csv';a.click()};
+  $('#wipe').onclick=async()=>{if(!confirm('Delete ALL votes permanently?'))return;
+    try{await db('rpc/reset_votes',{pass});location.hash=''}catch(e){alert('Reset failed.')}};
+  $('#back').onclick=()=>{location.hash=''};
+}
+const route=()=>location.hash==='#researcher'?researcher():start();
+onhashchange=route;route();
