@@ -34,3 +34,16 @@ td,th{border:1px solid #d5dedb;padding:6px;text-align:left;vertical-align:top}
 .dialog small{display:block;color:#54656f}
 .d0 .dialog,.d2 .dialog{border-radius:4px}
 .d0 .dialog button,.d2 .dialog button{border:0;text-align:right}
+.d1{place-items:end stretch;padding:0}
+.d1 .dialog{border-radius:20px 20px 0 0;border-top:5px solid #008069}
+blockquote{margin:6px 0;padding:6px 10px;background:#d9fdd3;border-left:4px solid #008069;border-radius:6px;font-size:13px}
+.dialog .opt{display:flex;gap:10px;align-items:center;border:2px solid #008069;background:#f0faf6;color:#075e54}
+.dialog .all.opt{border-color:#b3261e;background:#fff1f0;color:#8c1d18}
+.opt span{font-size:22px}
+.dialog .plain{text-align:center;border:0}
+.confirm .dialog{text-align:center;border-top:6px solid #b3261e}
+.warn{font-size:36px}
+.pair{display:flex;gap:8px}
+.dialog .pair button{text-align:center}
+.dialog .pair .yes{background:#b3261e;border-color:#b3261e;color:#fff}
+.toast{position:absolute;left:10px;right:10px;bottom:68px;display:flex;justify-content:space-between;align-items:center;background:#202c33;color:#fff;border-radius:8px;padding:8px 12px}
