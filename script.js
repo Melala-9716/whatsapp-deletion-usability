@@ -25,3 +25,25 @@ async function thanks(){
   try{const t=await db('rpc/vote_totals');h=poll(Object.fromEntries(t.map(x=>[x.vote,x.total])))}catch(e){h='<p>Results could not be loaded. Refresh to try again.</p>'}
   if($('#poll'))$('#poll').innerHTML=h;
 }
+function study(){
+  const tried=new Set();
+  app(`<section class="card"><h2>Try both designs</h2><p>Imagine you sent the last message to the wrong chat and want to remove it for everyone. Choose an option in each design. If you cancel, tap the message to open the menu again.</p></section>
+  <div class="grid">${NAMES.map((n,i)=>`<div><h3>${n}</h3><div class="phone" id="p${i}"></div></div>`).join('')}</div>
+  <section class="card"><h2>Your answers</h2>${Q.map(([k,q])=>`<label>${q}<select id="${k}"><option value="">Choose</option>${NAMES.map(n=>`<option>${n}</option>`).join('')}</select></label>`).join('')}
+  <label>Why did you choose this design?<textarea id="why" rows="3" maxlength="500"></textarea></label>
+  <button class="main" id="send">Submit</button> <p id="err" role="alert"></p></section>`);
+  NAMES.forEach((_,i)=>{phone(i,tried);menu(i,tried)});
+  $('#send').onclick=async()=>{
+    const r={};
+    for(const k of [...Q.map(q=>q[0]),'why'])r[k]=$('#'+k).value.trim();
+    if(tried.size<2)return $('#err').textContent='Please delete the message in both designs first.';
+    if(Object.values(r).some(v=>!v))return $('#err').textContent='Please answer every question.';
+    let device=localStorage.getItem('device');
+    if(!device)localStorage.setItem('device',device=crypto.randomUUID());
+    $('#send').disabled=true;
+    try{await db('votes',{device,...r})}catch(e){
+      if(e.status!==409){$('#send').disabled=false;return $('#err').textContent='Your vote was not saved. Check your internet and try again.'}
+    }
+    localStorage.setItem('voted','1');thanks();
+  };
+}
