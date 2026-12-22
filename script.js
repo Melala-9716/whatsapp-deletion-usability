@@ -47,3 +47,32 @@ function study(){
     localStorage.setItem('voted','1');thanks();
   };
 }
+function phone(i,tried,state=''){
+  const box=$('#p'+i);
+  box.innerHTML=`<div class="head">Study group</div><div class="chat"><p class="msg">Are we meeting tomorrow?</p><p class="msg me">Yes, at the library.</p>
+  ${state==='me'?'':state==='all'?'<p class="msg me gone">You deleted this message</p>':'<button class="msg me target">Can you send me the money for the gift tonight?</button>'}</div>
+  <button class="restart">Restart this design</button>`;
+  box.querySelector('.restart').onclick=()=>{phone(i,tried);menu(i,tried)};
+  const target=box.querySelector('.target');
+  if(target)target.onclick=()=>menu(i,tried);
+}
+
+function menu(i,tried){
+  const box=$('#p'+i), note=t=>i===1?`<small>${t}</small>`:'';
+  const show=h=>{box.querySelector('.overlay')?.remove();box.insertAdjacentHTML('beforeend',`<div class="overlay"><div class="dialog" role="dialog">${h}</div></div>`)};
+  const on=(c,f)=>{const b=box.querySelector('.'+c);if(b)b.onclick=f};
+  const done=s=>{tried.add(i);phone(i,tried,s);if(s!=='me')return;
+    box.insertAdjacentHTML('beforeend','<div class="toast" role="status">Message deleted for me <button>Undo</button></div>');
+    const t=box.querySelector('.toast'), timer=setTimeout(()=>t.remove(),5000);
+    t.querySelector('button').onclick=()=>{clearTimeout(timer);tried.delete(i);phone(i,tried)}}, cancel=()=>phone(i,tried);
+  const quote='<blockquote>Can you send me the money for the gift tonight?</blockquote>';
+  const opt=(c,icon,title,text)=>`<button class="${c} opt"><span aria-hidden="true">${icon}</span><b>${title}<small>${text}</small></b></button>`;
+  if(i===1)show(`<p>Who should this be removed for?</p>${quote}${opt('me-btn','👤','Delete for me','Only removes the message from your chat.')}${opt('all','👥','Delete for everyone','Removes the message from everyone\u2019s chat.')}<button class="no plain">Cancel</button>`);
+  else show('<p>Delete message?</p><button class="me-btn">Delete for me</button><button class="all">Delete for everyone</button><button class="no">Cancel</button>');
+  box.querySelector('.overlay').classList.add('d'+i);
+  on('me-btn',()=>done('me'));on('no',cancel);
+  on('all',()=>{if(i!==1)return done('all');
+    show(`<div class="warn" aria-hidden="true">⚠️</div><p>Delete this message for everyone?</p>${quote}<div>This action cannot be undone.</div><div class="pair"><button class="no">Cancel</button><button class="yes">Confirm deletion</button></div>`);
+    box.querySelector('.overlay').classList.add('confirm');
+    on('no',cancel);on('yes',()=>done('all'))});
+}
