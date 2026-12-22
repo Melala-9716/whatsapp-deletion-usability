@@ -26,3 +26,11 @@ table{border-collapse:collapse;width:100%;font-size:14px}
 td,th{border:1px solid #d5dedb;padding:6px;text-align:left;vertical-align:top}
 .bar{background:#e3ebe8;border-radius:6px;margin-bottom:10px}
 .bar div{background:#25a36f;height:18px;border-radius:6px}
+.overlay{position:absolute;inset:0;background:#0007;display:grid;place-items:center;padding:14px}
+.dialog{background:#fff;border-radius:14px;padding:14px;width:100%}
+.dialog p{margin:0 0 6px;font-weight:600}
+.dialog button{display:block;width:100%;margin-top:8px;text-align:left;color:#00664f}
+.dialog button.danger{color:#b3261e}
+.dialog small{display:block;color:#54656f}
+.d0 .dialog,.d2 .dialog{border-radius:4px}
+.d0 .dialog button,.d2 .dialog button{border:0;text-align:right}
